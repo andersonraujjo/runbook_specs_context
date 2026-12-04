@@ -1,0 +1,46 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.idea/
+.vscode/
+*.code-workspace
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node (meu-pdf)
+meu-pdf/node_modules/
+node_modules/
+
+# Saída do gerador de PDF
+meu-pdf/out/
+*.pdf
+
+# Binários / PyInstaller
+*.exe
+meu-pdf/meu-pdf.exe
+meu-pdf/ui/*.spec
+dist/
+build/
+
+# Estado local da GUI (paths/header de trabalho — NÃO versionar)
+meu-pdf/settings.json
+meu-pdf/ui/settings.json
+**/settings.json
+
+# Env / segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
