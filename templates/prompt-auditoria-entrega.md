@@ -83,6 +83,35 @@ c) Rode TODAS as suítes (unit, integração, lint, typecheck, build, front,
    Verifique se algum teste foi removido, pulado ou enfraquecido e se a remoção
    é justificada pela mudança de regra.
 
+# FASE 0d. SUPERFÍCIE COMPARTILHADA DE TESTE
+Aplique quando o diff alterar qualquer coisa que alimente fixtures
+globais, registradores de métricas/eventos, exportação de telemetria,
+listas de rotas/modos da app nos testes, ou asserts que comparam
+conjuntos fechados (nomes, paths, séries).
+
+Não basta a suíte dos módulos do domínio. Checklist obrigatório
+(execução curta; não substitui a suíte completa):
+
+1. Isolamento: todo acumulador/registrador novo ou alterado é
+   zerado no fixture global (antes e depois de cada teste), no
+   mesmo padrão dos demais domínios. Cruze módulos novos com os
+   resets do harness.
+2. Asserts rígidos: procure testes que exigem igualdade exata de
+   conjuntos (nomes de métrica, paths, chaves exportadas, "não
+   manda nada"). Se a superfície global cresceu, o assert precisa
+   acompanhar OU o isolamento precisa impedir vazamento entre
+   testes.
+3. Inventários de superfície: rotas, modos de app ou exports
+   enumerados em teste devem incluir o que a entrega adicionou.
+4. Prova mínima obrigatória: rode os testes que exercitam o
+   harness/export compartilhado (não só a pasta da fatia). Sem
+   essa saída no relatório, o parecer de merge não pode ficar
+   "ok se o CI passar": ou prova local, ou achado aberto
+   (≥ IMPORTANTE) "harness não validado".
+
+Pronto quando: comando + saída verde dessa prova mínima, ou
+achado com correção explícita (reset / assert / inventário).
+
 # FASE 1. EXTRAÇÃO (mundo fechado)
 Extraia e numere TODOS os itens da fonte da verdade, sem resumir, com dono,
 gravidade e critério de aceite observável. Se o critério for vago, explicite
@@ -183,7 +212,10 @@ SQL · CORS em 500 · timeout aparente · retry duplicando efeito · N+1 ·
 truncamento silencioso · falta de lock · campo opcional virando 500 · input
 vazio aceito · mock mascarando integração · teste que lê texto do código ·
 CI verde sem integrar PRs · build quebrado só detectado pós-merge · release
-com descrição falsa · flag obsoleta.
+com descrição falsa · flag obsoleta · registrador novo sem reset no harness ·
+vazamento entre testes via estado global · assert de conjunto fechado
+desatualizado · rota/modo novo fora do inventário de teste · suíte completa
+pulada com diff em superfície compartilhada.
 
 # FORMATO DE SAÍDA
 1. Ambiente e SHAs analisados + o que NÃO pude acessar/validar.
